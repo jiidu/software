@@ -6,10 +6,11 @@ Free open source software by JP Hakoluoto (Jiidu), a game and software developer
 
 ## Software
 
-| Program                                       | Description                                               | Source                                              |
-| --------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------- |
-| [gitree](https://jiidu.github.io/gitree/)     | Draws the history of a git repository as a growing tree   | [jiidu/gitree](https://github.com/jiidu/gitree)     |
-| [Lyrebird](https://jiidu.github.io/lyrebird/) | Procedural music generator and Web Audio engine for games | [jiidu/lyrebird](https://github.com/jiidu/lyrebird) |
+| Program                                       | Description                                               | Source                                                |
+| --------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------- |
+| [gitree](https://jiidu.github.io/gitree/)     | Draws the history of a git repository as a growing tree   | [jiidu/gitree](https://github.com/jiidu/gitree)       |
+| [Lyrebird](https://jiidu.github.io/lyrebird/) | Procedural music generator and Web Audio engine for games | [jiidu/lyrebird](https://github.com/jiidu/lyrebird)   |
+| [LibreWild](https://librewild.org)            | Nature quiz with real photos and recordings               | [jiidu/librewild](https://github.com/jiidu/librewild) |
 
 The `games` folder on the desktop leads to [the games page](https://jiidu.github.io/games/).
 

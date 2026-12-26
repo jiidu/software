@@ -6,7 +6,7 @@
     <title>JP Hakoluoto – Free Open Source Software | jiidusoft</title>
     <meta
       name="description"
-      content="Free open source software by JP Hakoluoto: gitree draws the history of a git repository as a tree, and Lyrebird composes music live in your browser."
+      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music in your browser and LibreWild teaches nature."
     />
     <meta name="author" content="JP Hakoluoto" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="jiidusoft – free open source software by JP Hakoluoto" />
     <meta
       property="og:description"
-      content="Free open source software by JP Hakoluoto: gitree draws the history of a git repository as a tree, and Lyrebird composes music live in your browser."
+      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music in your browser and LibreWild teaches nature."
     />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://jiidu.github.io/software/" />
@@ -40,7 +40,7 @@
             "@id": "https://jiidu.github.io/software/#website",
             "name": "jiidusoft",
             "url": "https://jiidu.github.io/software/",
-            "description": "Free open source software by JP Hakoluoto: gitree draws the history of a git repository as a tree, and Lyrebird composes music live in your browser.",
+            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music in your browser and LibreWild teaches nature.",
             "inLanguage": "en",
             "author": {
               "@id": "https://jiidu.github.io/games/#author"
@@ -63,7 +63,7 @@
             "@id": "https://jiidu.github.io/software/#page",
             "url": "https://jiidu.github.io/software/",
             "name": "JP Hakoluoto – Free Open Source Software | jiidusoft",
-            "description": "Free open source software by JP Hakoluoto: gitree draws the history of a git repository as a tree, and Lyrebird composes music live in your browser.",
+            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music in your browser and LibreWild teaches nature.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://jiidu.github.io/software/#website"
@@ -79,7 +79,7 @@
             "mainEntity": {
               "@type": "ItemList",
               "name": "Free open source software",
-              "numberOfItems": 2,
+              "numberOfItems": 3,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -128,6 +128,30 @@
                       "priceCurrency": "EUR"
                     }
                   }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "LibreWild",
+                    "url": "https://librewild.org",
+                    "description": "An open source nature quiz with real photos and recordings. Learn to recognise birds, mammals, plants, fungi and more.",
+                    "image": "https://jiidu.github.io/software/img/librewild.webp",
+                    "applicationCategory": "EducationalApplication",
+                    "operatingSystem": "Any modern web browser",
+                    "isAccessibleForFree": true,
+                    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                    "sameAs": "https://github.com/jiidu/librewild",
+                    "author": {
+                      "@id": "https://jiidu.github.io/games/#author"
+                    },
+                    "offers": {
+                      "@type": "Offer",
+                      "price": "0",
+                      "priceCurrency": "EUR"
+                    }
+                  }
                 }
               ]
             }
@@ -160,6 +184,9 @@
         </button>
         <button type="button" class="icon" data-win="w-lyrebird">
           <img src="img/lyrebird.webp" alt="" width="48" height="30" /><span>Lyrebird</span>
+        </button>
+        <button type="button" class="icon" data-win="w-librewild">
+          <img src="img/librewild.webp" alt="" width="48" height="30" /><span>LibreWild</span>
         </button>
         <a class="icon github" href="https://github.com/jiidu" target="_blank" rel="noopener"
           ><svg viewBox="0 0 16 16" width="30" height="30" aria-hidden="true">
@@ -296,6 +323,56 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
             </div>
           </div>
         </article>
+        <article class="win" id="w-librewild" data-title="LibreWild" aria-labelledby="h-librewild">
+          <div class="bar">
+            <span class="t">librewild &mdash; ~/software</span
+            ><span class="ctl"
+              ><button type="button" data-act="min" aria-label="Minimise">_</button
+              ><button type="button" data-act="max" aria-label="Maximise">&#9633;</button
+              ><button type="button" data-act="close" aria-label="Close">&times;</button></span
+            >
+          </div>
+          <div class="body">
+            <a
+              class="shot"
+              href="https://librewild.org"
+              target="_blank"
+              rel="noopener"
+              aria-label="Play LibreWild"
+              ><img
+                src="img/librewild.webp"
+                alt="LibreWild promo: the logo and photo cards of a moose, an orca, a tree frog, a black-throated loon and lingonberries"
+                width="960"
+                height="540"
+            /></a>
+            <div class="title-row">
+              <h2 id="h-librewild">LibreWild</h2>
+              <span class="badge">NEW</span>
+            </div>
+            <p>
+              An open source nature quiz with real photos and recordings. Learn to recognise birds, mammals,
+              plants, fungi and more.
+            </p>
+            <div class="row">
+              <a
+                class="btn play"
+                href="https://librewild.org"
+                target="_blank"
+                rel="noopener"
+                aria-label="Play LibreWild"
+                >./play</a
+              >
+              <a
+                class="btn"
+                href="https://github.com/jiidu/librewild"
+                target="_blank"
+                rel="noopener"
+                aria-label="LibreWild source code"
+                >git clone</a
+              >
+            </div>
+          </div>
+        </article>
       </main>
     </div>
     <div class="task">
@@ -311,6 +388,9 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
           <a href="https://jiidu.github.io/lyrebird/" target="_blank" rel="noopener" role="menuitem"
             >Lyrebird</a
           >
+        </li>
+        <li>
+          <a href="https://librewild.org" target="_blank" rel="noopener" role="menuitem">LibreWild</a>
         </li>
         <li role="presentation"><hr /></li>
         <li><a href="https://jiidu.github.io/games/" role="menuitem">games/</a></li>
@@ -337,7 +417,7 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
             <rect x="10" y="3" width="3" height="3" />
             <rect x="11" y="6" width="1" height="3" />
             <rect x="5" y="9" width="7" height="1" /></svg></a
-        ><span class="v">v1.1.0</span><time id="clock"></time>
+        ><span class="v">v1.2.0</span><time id="clock"></time>
       </div>
     </div>
   </body>
