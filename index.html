@@ -6,7 +6,7 @@
     <title>JP Hakoluoto – Free Open Source Software | jiidusoft</title>
     <meta
       name="description"
-      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music in your browser and LibreWild teaches nature."
+      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music and LibreWild teaches nature. Plus teletext for feature phones."
     />
     <meta name="author" content="JP Hakoluoto" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="jiidusoft – free open source software by JP Hakoluoto" />
     <meta
       property="og:description"
-      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music in your browser and LibreWild teaches nature."
+      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music and LibreWild teaches nature. Plus teletext for feature phones."
     />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://jiidu.github.io/software/" />
@@ -40,7 +40,7 @@
             "@id": "https://jiidu.github.io/software/#website",
             "name": "jiidusoft",
             "url": "https://jiidu.github.io/software/",
-            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music in your browser and LibreWild teaches nature.",
+            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music and LibreWild teaches nature. Plus teletext for feature phones.",
             "inLanguage": "en",
             "author": {
               "@id": "https://jiidu.github.io/games/#author"
@@ -63,7 +63,7 @@
             "@id": "https://jiidu.github.io/software/#page",
             "url": "https://jiidu.github.io/software/",
             "name": "JP Hakoluoto – Free Open Source Software | jiidusoft",
-            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music in your browser and LibreWild teaches nature.",
+            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music and LibreWild teaches nature. Plus teletext for feature phones.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://jiidu.github.io/software/#website"
@@ -79,7 +79,7 @@
             "mainEntity": {
               "@type": "ItemList",
               "name": "Free open source software",
-              "numberOfItems": 3,
+              "numberOfItems": 4,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -152,6 +152,30 @@
                       "priceCurrency": "EUR"
                     }
                   }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "Teksti-TV",
+                    "url": "https://jiidu.github.io/tekstitv/",
+                    "description": "News, sports and weather from Finland as a light teletext for feature phones. No JavaScript, no images. The pages are in Finnish.",
+                    "image": "https://jiidu.github.io/software/img/tekstitv.webp",
+                    "applicationCategory": "NewsApplication",
+                    "operatingSystem": "Any modern web browser",
+                    "isAccessibleForFree": true,
+                    "license": "https://opensource.org/license/mit",
+                    "sameAs": "https://github.com/jiidu/tekstitv",
+                    "author": {
+                      "@id": "https://jiidu.github.io/games/#author"
+                    },
+                    "offers": {
+                      "@type": "Offer",
+                      "price": "0",
+                      "priceCurrency": "EUR"
+                    }
+                  }
                 }
               ]
             }
@@ -187,6 +211,9 @@
         </button>
         <button type="button" class="icon" data-win="w-librewild">
           <img src="img/librewild.webp" alt="" width="48" height="30" /><span>LibreWild</span>
+        </button>
+        <button type="button" class="icon" data-win="w-tekstitv">
+          <img src="img/tekstitv.webp" alt="" width="48" height="30" /><span>Teksti-TV</span>
         </button>
         <a class="icon github" href="https://github.com/jiidu" target="_blank" rel="noopener"
           ><svg viewBox="0 0 16 16" width="30" height="30" aria-hidden="true">
@@ -373,6 +400,56 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
             </div>
           </div>
         </article>
+        <article class="win" id="w-tekstitv" data-title="Teksti-TV" aria-labelledby="h-tekstitv">
+          <div class="bar">
+            <span class="t">tekstitv &mdash; ~/software</span
+            ><span class="ctl"
+              ><button type="button" data-act="min" aria-label="Minimise">_</button
+              ><button type="button" data-act="max" aria-label="Maximise">&#9633;</button
+              ><button type="button" data-act="close" aria-label="Close">&times;</button></span
+            >
+          </div>
+          <div class="body">
+            <a
+              class="shot"
+              href="https://jiidu.github.io/tekstitv/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open Teksti-TV"
+              ><img
+                src="img/tekstitv.webp"
+                alt="The front page of Teksti-TV with coloured links to news, sports and weather on a black background"
+                width="960"
+                height="600"
+            /></a>
+            <div class="title-row">
+              <h2 id="h-tekstitv">Teksti-TV</h2>
+              <span class="badge">NEW</span>
+            </div>
+            <p>
+              News, sports and weather from Finland as a light teletext for feature phones. No JavaScript, no
+              images. The pages are in Finnish.
+            </p>
+            <div class="row">
+              <a
+                class="btn play"
+                href="https://jiidu.github.io/tekstitv/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open Teksti-TV"
+                >./run</a
+              >
+              <a
+                class="btn"
+                href="https://github.com/jiidu/tekstitv"
+                target="_blank"
+                rel="noopener"
+                aria-label="Teksti-TV source code"
+                >git clone</a
+              >
+            </div>
+          </div>
+        </article>
       </main>
     </div>
     <div class="task">
@@ -391,6 +468,11 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
         </li>
         <li>
           <a href="https://librewild.org" target="_blank" rel="noopener" role="menuitem">LibreWild</a>
+        </li>
+        <li>
+          <a href="https://jiidu.github.io/tekstitv/" target="_blank" rel="noopener" role="menuitem"
+            >Teksti-TV</a
+          >
         </li>
         <li role="presentation"><hr /></li>
         <li><a href="https://jiidu.github.io/games/" role="menuitem">games/</a></li>
@@ -417,7 +499,7 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
             <rect x="10" y="3" width="3" height="3" />
             <rect x="11" y="6" width="1" height="3" />
             <rect x="5" y="9" width="7" height="1" /></svg></a
-        ><span class="v">v1.2.0</span><time id="clock"></time>
+        ><span class="v">v1.3.0</span><time id="clock"></time>
       </div>
     </div>
   </body>

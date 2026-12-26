@@ -6,11 +6,14 @@ Free open source software by JP Hakoluoto (Jiidu), a game and software developer
 
 ## Software
 
-| Program                                       | Description                                               | Source                                                |
-| --------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------- |
-| [gitree](https://jiidu.github.io/gitree/)     | Draws the history of a git repository as a growing tree   | [jiidu/gitree](https://github.com/jiidu/gitree)       |
-| [Lyrebird](https://jiidu.github.io/lyrebird/) | Procedural music generator and Web Audio engine for games | [jiidu/lyrebird](https://github.com/jiidu/lyrebird)   |
-| [LibreWild](https://librewild.org)            | Nature quiz with real photos and recordings               | [jiidu/librewild](https://github.com/jiidu/librewild) |
+| Program                                        | Description                                                                  | Source                                                |
+| ---------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [gitree](https://jiidu.github.io/gitree/)      | Draws the history of a git repository as a growing tree                      | [jiidu/gitree](https://github.com/jiidu/gitree)       |
+| [Lyrebird](https://jiidu.github.io/lyrebird/)  | Procedural music generator and Web Audio engine for games                    | [jiidu/lyrebird](https://github.com/jiidu/lyrebird)   |
+| [LibreWild](https://librewild.org)             | Nature quiz with real photos and recordings                                  | [jiidu/librewild](https://github.com/jiidu/librewild) |
+| [Teksti-TV](https://jiidu.github.io/tekstitv/) | News, sports and weather from Finland as a light teletext for feature phones | [jiidu/tekstitv](https://github.com/jiidu/tekstitv)   |
+
+The MIT License of Teksti-TV covers only its code, not the news or their sources, which have [their own terms](https://github.com/jiidu/tekstitv#source-terms).
 
 The `games` folder on the desktop leads to [the games page](https://jiidu.github.io/games/).
 
