@@ -1,4 +1,4 @@
-# Jiidusoft
+# jiidusoft
 
 Free open source software by JP Hakoluoto (Jiidu), a game and software developer who values Linux, the open source world and the games of the 90s.
 
@@ -11,7 +11,7 @@ Free open source software by JP Hakoluoto (Jiidu), a game and software developer
 | [gitree](https://jiidu.github.io/gitree/)     | Draws the history of a git repository as a growing tree   | [jiidu/gitree](https://github.com/jiidu/gitree)     |
 | [Lyrebird](https://jiidu.github.io/lyrebird/) | Procedural music generator and Web Audio engine for games | [jiidu/lyrebird](https://github.com/jiidu/lyrebird) |
 
-The `games` folder on the desktop leads to [Jiidu Games](https://jiidu.github.io/games/).
+The `games` folder on the desktop leads to [the games page](https://jiidu.github.io/games/).
 
 ## About this repository
 
