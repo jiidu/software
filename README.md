@@ -1,4 +1,4 @@
-# Jiidu Software
+# Jiidusoft
 
 Free open source software by JP Hakoluoto (Jiidu), a game and software developer who values Linux, the open source world and the games of the 90s.
 
