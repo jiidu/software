@@ -13,7 +13,7 @@ Free open source software by JP Hakoluoto (Jiidu), a game and software developer
 | [LibreWild](https://librewild.org)             | Nature quiz with real photos and recordings                                  | [jiidu/librewild](https://github.com/jiidu/librewild) |
 | [Teksti-TV](https://jiidu.github.io/tekstitv/) | News, sports and weather from Finland as a light teletext for feature phones | [jiidu/tekstitv](https://github.com/jiidu/tekstitv)   |
 
-Teksti-TV is free for noncommercial use only ([PolyForm Noncommercial](https://github.com/jiidu/tekstitv/blob/main/LICENSE)), because its news and weather sources restrict commercial use.
+The MIT License of Teksti-TV covers only its code, not the news or their sources, which have [their own terms](https://github.com/jiidu/tekstitv#source-terms).
 
 The `games` folder on the desktop leads to [the games page](https://jiidu.github.io/games/).
 
