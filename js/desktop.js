@@ -142,6 +142,10 @@ document.getElementById('count').textContent = `${programCount} programs`;
     })
   );
   focus(document.getElementById('w-readme'));
+  document.getElementById('reopen').addEventListener('click', () => {
+    all.filter(w => w.hidden).forEach(show);
+    closeMenu();
+  });
 
   /* Start menu */
   const start = document.getElementById('start'),

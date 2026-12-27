@@ -13,7 +13,7 @@
     <link rel="author" href="https://github.com/jiidu" />
     <link rel="canonical" href="https://jiidu.github.io/software/" />
     <link rel="sitemap" type="application/xml" href="sitemap.xml" />
-    <meta name="theme-color" content="#04203f" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="jiidusoft" />
     <meta property="og:title" content="jiidusoft – free open source software by JP Hakoluoto" />
@@ -201,21 +201,6 @@
     <canvas class="space" id="space" aria-hidden="true"></canvas>
     <div class="desk">
       <nav class="icons" aria-label="Desktop">
-        <button type="button" class="icon" data-win="w-readme">
-          <span class="doc" aria-hidden="true"></span><span>README.txt</span>
-        </button>
-        <button type="button" class="icon" data-win="w-gitree">
-          <img src="img/gitree.webp" alt="" width="48" height="30" /><span>gitree</span>
-        </button>
-        <button type="button" class="icon" data-win="w-lyrebird">
-          <img src="img/lyrebird.webp" alt="" width="48" height="30" /><span>Lyrebird</span>
-        </button>
-        <button type="button" class="icon" data-win="w-librewild">
-          <img src="img/librewild.webp" alt="" width="48" height="30" /><span>LibreWild</span>
-        </button>
-        <button type="button" class="icon" data-win="w-tekstitv">
-          <img src="img/tekstitv.webp" alt="" width="48" height="30" /><span>Teksti-TV</span>
-        </button>
         <a class="icon github" href="https://github.com/jiidu" target="_blank" rel="noopener"
           ><svg viewBox="0 0 16 16" width="30" height="30" aria-hidden="true">
             <path
@@ -228,7 +213,7 @@
           ><span class="dir" aria-hidden="true"></span><span>games</span></a
         >
       </nav>
-      <!-- Add a program: copy one window <article>, its desktop icon above and its menu item below. Screenshots live in img/, 16:10.
+      <!-- Add a program: copy one window <article> and its menu item below. Screenshots live in img/, 16:10.
      Add it to the structured data and the descriptions in <head> too. -->
       <main class="wins" id="wins">
         <article class="win readme" id="w-readme" data-title="jiidusoft" aria-labelledby="h-readme">
@@ -478,6 +463,7 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
         <li role="presentation"><hr /></li>
         <li><a href="https://jiidu.github.io/games/" role="menuitem">games/</a></li>
         <li><button type="button" role="menuitem" data-win="w-readme">README.txt</button></li>
+        <li><button type="button" role="menuitem" id="reopen">Reopen closed windows</button></li>
         <li>
           <a href="https://github.com/jiidu" target="_blank" rel="noopener" role="menuitem"
             >Source on GitHub</a
@@ -518,7 +504,7 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
             <rect x="10" y="3" width="3" height="3" />
             <rect x="11" y="6" width="1" height="3" />
             <rect x="5" y="9" width="7" height="1" /></svg></a
-        ><span class="v">v1.4.0</span><time id="clock"></time>
+        ><span class="v">v1.5.0</span><time id="clock"></time>
       </div>
     </div>
   </body>

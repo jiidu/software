@@ -1,6 +1,6 @@
 /* A retro Linux desktop: changeable wallpapers and themes, one window per program, a taskbar. */
 :root {
-  --desk: #04203f;
+  --desk: #ffffff;
   --win: #1c1f26;
   --win-hi: #4a5162;
   --win-lo: #050608;
@@ -8,18 +8,18 @@
   --fg: #e8ece9;
   --dim: #b4bdb6;
   --mute: #8b958e;
-  --green: #4fd869;
-  --green-lo: #14602a;
+  --accent: #6fb4f7;
+  --accent-lo: #1d4f8a;
   --gold: #d9c25a;
-  --title: #9fd8ab;
+  --title: #a5cdf2;
   --screen: #0b0c0f;
   --pressed: #14171d;
   --hover: #303540;
   --bar-from: #2a2e38;
   --bar-to: #3a3f4c;
-  --bar-active: #3fbf5a;
+  --bar-active: #3579bd;
   --badge-line: #8a7a34;
-  --heading-shadow: #0c3d1a;
+  --heading-shadow: #0e2f55;
   --outline: #000;
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
   --font-term: 'VT323', 'Courier New', monospace;
@@ -35,18 +35,18 @@
   --fg: #1f221e;
   --dim: #3f453d;
   --mute: #5a5f55;
-  --green: #14702c;
-  --green-lo: #27793b;
+  --accent: #1c5a9e;
+  --accent-lo: #2a62a3;
   --gold: #6f5600;
-  --title: #1c6b33;
+  --title: #1f558f;
   --screen: #fbfaf5;
   --pressed: #cbc6b8;
   --hover: #f3f0e9;
   --bar-from: #cdc8bb;
   --bar-to: #dcd7cb;
-  --bar-active: #3a9250;
+  --bar-active: #3f7cbb;
   --badge-line: #a08b3c;
-  --heading-shadow: #c3dbc7;
+  --heading-shadow: #c3d4e6;
   --outline: #6d6859;
   color-scheme: light;
 }
@@ -74,7 +74,7 @@ a {
   color: inherit;
 }
 :focus-visible {
-  outline: 2px dashed var(--green);
+  outline: 2px dashed var(--accent);
   outline-offset: 2px;
 }
 button {
@@ -129,40 +129,35 @@ button {
   line-height: 1;
   text-align: center;
 }
-.icon img,
-.icon .doc {
-  width: 48px;
-  height: 30px;
-  object-fit: cover;
-  border: 1px solid var(--win-hi);
-  box-shadow: 2px 2px 0 #000;
-}
-.icon .doc {
-  width: 26px;
-  height: 32px;
-  background:
-    linear-gradient(#e8ece9 0 0) 4px 6px / 16px 2px no-repeat,
-    linear-gradient(#e8ece9 0 0) 4px 11px / 14px 2px no-repeat,
-    linear-gradient(#e8ece9 0 0) 4px 16px / 16px 2px no-repeat,
-    linear-gradient(#e8ece9 0 0) 4px 21px / 10px 2px no-repeat,
-    #3a6ea5;
-}
 .icon span:last-child {
   padding: 1px 3px;
   text-shadow: 1px 1px 0 #000;
 }
 .icon:hover span:last-child,
 .icon:focus-visible span:last-child {
-  background: var(--green-lo);
+  background: var(--accent-lo);
 }
 
 /* GitHub and the folder are links to other pages; the folder looks like a folder and not like a program */
 a.icon {
   text-decoration: none;
 }
-/* on the wallpaper, not in a window: light text in both themes */
+/* on the wallpaper, not in a window: light text in both themes, dark on a light wallpaper */
 .icon {
   color: #e8ece9;
+}
+:root[data-wallpaper-tone='light'] .icon {
+  color: #1f221e;
+}
+:root[data-wallpaper-tone='light'] .icon span:last-child {
+  text-shadow: 1px 1px 0 #fff;
+}
+.icon:hover span:last-child,
+.icon:focus-visible span:last-child,
+:root[data-wallpaper-tone='light'] .icon:hover span:last-child,
+:root[data-wallpaper-tone='light'] .icon:focus-visible span:last-child {
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
 }
 .icon .dir {
   position: relative;
@@ -244,7 +239,7 @@ a.icon {
   touch-action: none;
 }
 .win.active .bar {
-  background: linear-gradient(90deg, var(--green-lo), var(--bar-active));
+  background: linear-gradient(90deg, var(--accent-lo), var(--bar-active));
   color: #fff;
 }
 .bar:active {
@@ -342,7 +337,7 @@ h2 {
   border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo);
 }
 .btn.play {
-  color: var(--green);
+  color: var(--accent);
 }
 .btn:hover {
   background: var(--hover);
@@ -359,7 +354,7 @@ h2 {
   font-weight: 400;
   font-size: calc(1 * var(--u));
   line-height: 1.3;
-  color: var(--green);
+  color: var(--accent);
   text-shadow: 2px 2px 0 var(--heading-shadow);
 }
 .readme .sub {
@@ -381,7 +376,7 @@ h2 {
   border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo);
 }
 .readme pre b {
-  color: var(--green);
+  color: var(--accent);
   font-weight: 400;
 }
 .penguin {
@@ -461,7 +456,7 @@ h2 {
 .start {
   font-family: var(--font-pixel);
   font-size: 0.6rem !important;
-  color: var(--green);
+  color: var(--accent);
 }
 .start i {
   width: 14px;
@@ -521,7 +516,7 @@ h2 {
   cursor: pointer;
 }
 .tray .ti:hover {
-  background: var(--green-lo);
+  background: var(--accent-lo);
   color: #fff;
 }
 .tray .ti + .ti {
@@ -561,7 +556,7 @@ h2 {
 .menu li > button:hover,
 .menu li > a:focus-visible,
 .menu li > button:focus-visible {
-  background: var(--green-lo);
+  background: var(--accent-lo);
   color: #fff;
 }
 .menu [role='menuitemradio']::before {
@@ -571,7 +566,7 @@ h2 {
 }
 .menu [aria-checked='true']::before {
   content: '(*) ';
-  color: var(--green);
+  color: var(--accent);
 }
 .menu [role='menuitemradio']:hover::before,
 .menu [role='menuitemradio']:focus-visible::before {
@@ -580,7 +575,7 @@ h2 {
 .menu .head {
   font-family: var(--font-pixel);
   font-size: 0.55rem;
-  color: var(--green);
+  color: var(--accent);
   padding: 6px 10px 8px;
 }
 .menu hr {
@@ -588,6 +583,15 @@ h2 {
   border-top: 1px solid var(--win-lo);
   border-bottom: 1px solid var(--win-hi);
   margin: 4px 2px;
+}
+
+/* Low screens: the rows of the start menu move closer together, so all of them fit */
+@media (max-height: 860px) {
+  .menu li > a,
+  .menu li > button {
+    padding-block: 1px;
+    line-height: 1.05;
+  }
 }
 
 /* Small screens: a plain stack of windows, no dragging */
@@ -601,15 +605,11 @@ h2 {
     padding: 10px 12px 18px;
     overflow: visible;
   }
-  /* the windows are already in view; only the links lead somewhere else */
   .icons {
     position: static;
     width: auto;
     display: flex;
     align-items: end;
-  }
-  button.icon {
-    display: none;
   }
   .wins {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
