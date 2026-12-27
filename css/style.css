@@ -129,24 +129,6 @@ button {
   line-height: 1;
   text-align: center;
 }
-.icon img,
-.icon .doc {
-  width: 48px;
-  height: 30px;
-  object-fit: cover;
-  border: 1px solid var(--win-hi);
-  box-shadow: 2px 2px 0 #000;
-}
-.icon .doc {
-  width: 26px;
-  height: 32px;
-  background:
-    linear-gradient(#e8ece9 0 0) 4px 6px / 16px 2px no-repeat,
-    linear-gradient(#e8ece9 0 0) 4px 11px / 14px 2px no-repeat,
-    linear-gradient(#e8ece9 0 0) 4px 16px / 16px 2px no-repeat,
-    linear-gradient(#e8ece9 0 0) 4px 21px / 10px 2px no-repeat,
-    #3a6ea5;
-}
 .icon span:last-child {
   padding: 1px 3px;
   text-shadow: 1px 1px 0 #000;
@@ -614,15 +596,11 @@ h2 {
     padding: 10px 12px 18px;
     overflow: visible;
   }
-  /* the windows are already in view; only the links lead somewhere else */
   .icons {
     position: static;
     width: auto;
     display: flex;
     align-items: end;
-  }
-  button.icon {
-    display: none;
   }
   .wins {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));

@@ -27,4 +27,4 @@ This repository holds the page that lists the software. It is a static page with
 - `js/desktop.js`: windows, taskbar, start menu and clock
 - `js/penguin.js`: the penguin that walks on the windows
 
-To add a program, copy one `<article>` block in `index.html`, edit it, and put a 16:10 screenshot in `img/`. Add its desktop icon and menu item, the structured data and the descriptions in `<head>` too, and update the date in `sitemap.xml`.
+To add a program, copy one `<article>` block in `index.html`, edit it, and put a 16:10 screenshot in `img/`. Add its menu item, the structured data and the descriptions in `<head>` too, and update the date in `sitemap.xml`.
