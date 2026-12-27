@@ -1,6 +1,6 @@
-/* A retro Linux desktop: violet wallpaper, one window per program, a taskbar. */
+/* A retro Linux desktop: changeable wallpapers and themes, one window per program, a taskbar. */
 :root {
-  --desk: #1a0d2e;
+  --desk: #04203f;
   --win: #1c1f26;
   --win-hi: #4a5162;
   --win-lo: #050608;
@@ -11,10 +11,44 @@
   --green: #4fd869;
   --green-lo: #14602a;
   --gold: #d9c25a;
+  --title: #9fd8ab;
+  --screen: #0b0c0f;
+  --pressed: #14171d;
+  --hover: #303540;
+  --bar-from: #2a2e38;
+  --bar-to: #3a3f4c;
+  --bar-active: #3fbf5a;
+  --badge-line: #8a7a34;
+  --heading-shadow: #0c3d1a;
+  --outline: #000;
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
   --font-term: 'VT323', 'Courier New', monospace;
   --task: 36px;
   color-scheme: dark;
+}
+/* The light theme: the beige and white of the desktops of around 2008 */
+:root[data-theme='light'] {
+  --win: #e9e5dc;
+  --win-hi: #ffffff;
+  --win-lo: #8a8577;
+  --face: #dedacf;
+  --fg: #1f221e;
+  --dim: #3f453d;
+  --mute: #5a5f55;
+  --green: #14702c;
+  --green-lo: #27793b;
+  --gold: #6f5600;
+  --title: #1c6b33;
+  --screen: #fbfaf5;
+  --pressed: #cbc6b8;
+  --hover: #f3f0e9;
+  --bar-from: #cdc8bb;
+  --bar-to: #dcd7cb;
+  --bar-active: #3a9250;
+  --badge-line: #a08b3c;
+  --heading-shadow: #c3dbc7;
+  --outline: #6d6859;
+  color-scheme: light;
 }
 * {
   box-sizing: border-box;
@@ -126,6 +160,10 @@ button {
 a.icon {
   text-decoration: none;
 }
+/* on the wallpaper, not in a window: light text in both themes */
+.icon {
+  color: #e8ece9;
+}
 .icon .dir {
   position: relative;
   width: 40px;
@@ -171,7 +209,7 @@ a.icon {
   border: 2px solid;
   border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);
   box-shadow:
-    1px 1px 0 #000,
+    1px 1px 0 var(--outline),
     8px 10px 0 rgba(0, 0, 0, 0.35);
 }
 .win[hidden] {
@@ -198,7 +236,7 @@ a.icon {
   gap: 6px;
   height: 26px;
   padding: 0 3px 0 8px;
-  background: linear-gradient(90deg, #2a2e38, #3a3f4c);
+  background: linear-gradient(90deg, var(--bar-from), var(--bar-to));
   color: var(--mute);
   font-size: calc(1.15 * var(--u));
   cursor: grab;
@@ -206,7 +244,7 @@ a.icon {
   touch-action: none;
 }
 .win.active .bar {
-  background: linear-gradient(90deg, var(--green-lo), #3fbf5a);
+  background: linear-gradient(90deg, var(--green-lo), var(--bar-active));
   color: #fff;
 }
 .bar:active {
@@ -269,14 +307,14 @@ h2 {
   font-size: calc(0.75 * var(--u));
   line-height: 1.3;
   margin: 2px 0 0;
-  color: #9fd8ab;
+  color: var(--title);
 }
 .badge {
   font-family: var(--font-pixel);
   font-size: calc(0.5 * var(--u));
   line-height: 1;
   color: var(--gold);
-  border: 1px solid #8a7a34;
+  border: 1px solid var(--badge-line);
   padding: 0.22rem 0.3rem;
 }
 .body p {
@@ -307,7 +345,7 @@ h2 {
   color: var(--green);
 }
 .btn:hover {
-  background: #303540;
+  background: var(--hover);
 }
 .note {
   font-size: 1.05rem;
@@ -322,7 +360,7 @@ h2 {
   font-size: calc(1 * var(--u));
   line-height: 1.3;
   color: var(--green);
-  text-shadow: 2px 2px 0 #0c3d1a;
+  text-shadow: 2px 2px 0 var(--heading-shadow);
 }
 .readme .sub {
   margin: 0 0 4px;
@@ -337,7 +375,7 @@ h2 {
   font: inherit;
   white-space: pre-wrap;
   color: var(--dim);
-  background: #0b0c0f;
+  background: var(--screen);
   padding: 8px 10px;
   border: 2px solid;
   border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo);
@@ -418,7 +456,7 @@ h2 {
 .task > button[aria-expanded='true'],
 .tasks button.on {
   border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo);
-  background: #14171d;
+  background: var(--pressed);
 }
 .start {
   font-family: var(--font-pixel);
@@ -476,8 +514,18 @@ h2 {
   height: 16px;
   shape-rendering: crispEdges;
 }
+.tray button.ti {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
 .tray .ti:hover {
   background: var(--green-lo);
+  color: #fff;
+}
+.tray .ti + .ti {
+  margin-left: -8px;
 }
 .menu {
   position: absolute;
@@ -486,6 +534,8 @@ h2 {
   min-width: 220px;
   margin: 0;
   padding: 4px;
+  max-height: calc(100dvh - var(--task) - 8px);
+  overflow-y: auto;
   list-style: none;
   background: var(--win);
   border: 2px solid;
@@ -513,6 +563,19 @@ h2 {
 .menu li > button:focus-visible {
   background: var(--green-lo);
   color: #fff;
+}
+.menu [role='menuitemradio']::before {
+  content: '( ) ';
+  white-space: pre;
+  color: var(--mute);
+}
+.menu [aria-checked='true']::before {
+  content: '(*) ';
+  color: var(--green);
+}
+.menu [role='menuitemradio']:hover::before,
+.menu [role='menuitemradio']:focus-visible::before {
+  color: inherit;
 }
 .menu .head {
   font-family: var(--font-pixel);

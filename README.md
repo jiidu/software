@@ -19,10 +19,11 @@ The `games` folder on the desktop leads to [the games page](https://jiidu.github
 
 ## About this repository
 
-This repository holds the page that lists the software. It is a static page with no build step: open `index.html` in a browser to see it. The desktop is the same as in [jiidu/games](https://github.com/jiidu/games), with a violet wallpaper.
+This repository holds the page that lists the software. It is a static page with no build step: open `index.html` in a browser to see it. The desktop is the same as in [jiidu/games](https://github.com/jiidu/games). `js/settings.js` and `js/wallpaper.js` are the same files there, so copy a change to both.
 
 - `css/style.css`: the look of the desktop and the windows
-- `js/wallpaper.js`: the moving wallpaper and its colours
+- `js/settings.js`: the dark and light theme, and remembering the choices
+- `js/wallpaper.js`: the moving wallpapers
 - `js/desktop.js`: windows, taskbar, start menu and clock
 - `js/penguin.js`: the penguin that walks on the windows
 
