@@ -1,6 +1,6 @@
 /* A retro Linux desktop: changeable wallpapers and themes, one window per program, a taskbar. */
 :root {
-  --desk: #04203f;
+  --desk: #ffffff;
   --win: #1c1f26;
   --win-hi: #4a5162;
   --win-lo: #050608;

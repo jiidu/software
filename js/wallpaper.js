@@ -1269,6 +1269,7 @@
 
   // the first one is the default; "edge" shows behind the page when it is scrolled past its end
   const WALLPAPERS = [
+    { id: 'dandelion', name: 'Dandelion', edge: '#ffffff', tone: 'light', draw: drawDandelion },
     { id: 'bubbles', name: 'Bubbles', edge: '#04203f', draw: drawBubbles },
     { id: 'ember', name: 'Ember', edge: '#2a140a', draw: drawEmber },
     { id: 'violet', name: 'Violet', edge: '#1a0d2e', draw: drawViolet },
@@ -1276,7 +1277,6 @@
     { id: 'orbit', name: 'Orbit', edge: '#01030a', draw: drawOrbit },
     { id: 'lake', name: 'Summer night', edge: '#141a44', draw: drawLake },
     { id: 'snow', name: 'Snowfall', edge: '#111214', draw: drawSnowfall },
-    { id: 'dandelion', name: 'Dandelion', edge: '#ffffff', tone: 'light', draw: drawDandelion },
     { id: 'rain', name: 'Rain', edge: '#000000', draw: drawRain },
   ];
   let current = WALLPAPERS[0];
