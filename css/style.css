@@ -160,9 +160,22 @@ button {
 a.icon {
   text-decoration: none;
 }
-/* on the wallpaper, not in a window: light text in both themes */
+/* on the wallpaper, not in a window: light text in both themes, dark on a light wallpaper */
 .icon {
   color: #e8ece9;
+}
+:root[data-wallpaper-tone='light'] .icon {
+  color: #1f221e;
+}
+:root[data-wallpaper-tone='light'] .icon span:last-child {
+  text-shadow: 1px 1px 0 #fff;
+}
+.icon:hover span:last-child,
+.icon:focus-visible span:last-child,
+:root[data-wallpaper-tone='light'] .icon:hover span:last-child,
+:root[data-wallpaper-tone='light'] .icon:focus-visible span:last-child {
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
 }
 .icon .dir {
   position: relative;

@@ -872,7 +872,6 @@
     { from: 0.8, to: 1.04, ground: 0.87, tree: 0.46, seed: 33 },
   ];
   const TREE_BLACK = '#0c0d0f';
-  const ICONS_WIDTH = 230; // pixels from the left edge, with room for a soft end
   const FOG = {
     count: 12,
     seed: 91,
@@ -1065,13 +1064,205 @@
     ]);
     drawLayer(layers.land);
     drawDrifting(layers.fog, time * FOG.speed);
-    // the names of the desktop icons are white, so the snow behind them has to be darker
-    fillScreen(ctx.createLinearGradient(0, 0, ICONS_WIDTH, 0), [
-      [0, 'rgba(8, 9, 10, .72)'],
-      [0.55, 'rgba(8, 9, 10, .6)'],
-      [1, 'rgba(8, 9, 10, 0)'],
-    ]);
     drawFlakes(time);
+  }
+
+  /* ---------- Dandelion: white, with seeds in the wind ---------- */
+
+  // the middle and radius of each clock, and where its stem leaves the screen
+  const CLOCKS = [
+    { x: 0.73, y: 0.7, radius: 0.1, root: 0.78, seeds: 90, seed: 3, colour: '#a9aeb3' },
+    { x: 0.94, y: 0.6, radius: 0.13, root: 0.9, seeds: 110, seed: 21, colour: '#969ba1' },
+    { x: 0.84, y: 0.43, radius: 0.19, root: 0.85, seeds: 150, seed: 8, colour: '#7b8187' },
+  ];
+  const CLOCK_LAYER_HEIGHT = 1.05; // a little below the screen, so the swaying stems do not come loose
+  const FLYING_SEEDS = scatter(30, 73, random => ({
+    x: random(),
+    y: random(),
+    near: random(),
+    phase: random() * FULL_CIRCLE,
+  }));
+  const PALE_LIGHTS = scatter(16, 39, random => ({
+    x: random(),
+    y: random(),
+    radius: 0.04 + 0.12 * random(),
+    phase: random() * FULL_CIRCLE,
+  }));
+
+  /* One seed with its parachute of thin hairs; it starts at 0, 0 and points up */
+  function traceSeed(pen, length, hairs) {
+    pen.moveTo(0, 0);
+    pen.lineTo(0, -length);
+    for (let i = 0; i < hairs; i++) {
+      const angle = ((i / (hairs - 1)) * 2 - 1) * 1.15;
+      pen.moveTo(0, -length);
+      pen.quadraticCurveTo(
+        Math.sin(angle) * length * 0.2,
+        -length - Math.cos(angle) * length * 0.12,
+        Math.sin(angle) * length * 0.42,
+        -length - Math.cos(angle) * length * 0.36
+      );
+    }
+  }
+
+  function drawClock(pen, clock) {
+    const random = seededRandom(clock.seed);
+    const x = clock.x * width;
+    const y = clock.y * height;
+    const radius = clock.radius * height;
+    pen.strokeStyle = pen.fillStyle = clock.colour;
+    pen.lineCap = 'round';
+    pen.lineWidth = Math.max(1.5, radius * 0.035);
+    pen.beginPath();
+    pen.moveTo(x, y);
+    pen.quadraticCurveTo(x, y + (height - y) * 0.6, clock.root * width, height * CLOCK_LAYER_HEIGHT);
+    pen.stroke();
+    pen.lineWidth = Math.max(0.5, radius * 0.0045);
+    for (let i = 0; i < clock.seeds; i++) {
+      pen.save();
+      pen.translate(x, y);
+      pen.rotate(random() * FULL_CIRCLE);
+      // seeds that point towards the viewer look shorter
+      const length = radius * 0.74 * Math.sqrt(0.15 + 0.85 * random());
+      pen.globalAlpha = 0.35 + 0.5 * random();
+      pen.beginPath();
+      traceSeed(pen, length, 11);
+      pen.stroke();
+      pen.restore();
+    }
+    pen.beginPath();
+    pen.arc(x, y, radius * 0.1, 0, FULL_CIRCLE);
+    pen.fill();
+  }
+
+  const getClockLayer = cacheLayers(() =>
+    createLayer(height * CLOCK_LAYER_HEIGHT, pen => CLOCKS.forEach(clock => drawClock(pen, clock)))
+  );
+
+  function drawFlyingSeed(seed, time) {
+    const speed = 0.0007 + 0.0011 * seed.near;
+    // the wind blows from the clocks on the right to the left and a little upwards
+    const x = (((seed.x - time * speed) % 1.1) + 1.1) % 1.1;
+    const y =
+      (((seed.y - time * speed * 0.25 + 0.02 * Math.sin(time * 0.03 + seed.phase)) % 1.1) + 1.1) % 1.1;
+    ctx.save();
+    ctx.translate((x - 0.05) * width, (y - 0.05) * height);
+    ctx.rotate(-0.45 + 0.35 * Math.sin(time * 0.025 + seed.phase));
+    ctx.strokeStyle = ctx.fillStyle = `rgba(92, 98, 105, ${0.3 + 0.5 * seed.near})`;
+    ctx.lineWidth = 0.6 + 0.5 * seed.near;
+    const length = height * (0.018 + 0.03 * seed.near);
+    ctx.beginPath();
+    traceSeed(ctx, length, 9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, length * 0.06, length * 0.035, length * 0.1, 0, 0, FULL_CIRCLE);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDandelion(time) {
+    fillScreen(ctx.createLinearGradient(0, 0, width * 0.3, height), [
+      [0, '#ffffff'],
+      [0.55, '#f1f3f4'],
+      [1, '#d3d7db'],
+    ]);
+    PALE_LIGHTS.forEach(light => {
+      const x = width * (light.x + 0.02 * Math.sin(time * 0.007 + light.phase));
+      const y = height * light.y;
+      const radius = height * light.radius;
+      ctx.fillStyle = addStops(ctx.createRadialGradient(x, y, 0, x, y, radius), [
+        [0, 'rgba(255, 255, 255, .5)'],
+        [0.9, 'rgba(255, 255, 255, .65)'],
+        [1, 'rgba(255, 255, 255, 0)'],
+      ]);
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, FULL_CIRCLE);
+      ctx.fill();
+    });
+    ctx.save();
+    ctx.translate(width * 0.85, height * CLOCK_LAYER_HEIGHT);
+    ctx.rotate(0.012 * Math.sin(time * 0.03) + 0.006 * Math.sin(time * 0.071));
+    ctx.translate(-width * 0.85, -height * CLOCK_LAYER_HEIGHT);
+    drawLayer(getClockLayer());
+    ctx.restore();
+    FLYING_SEEDS.forEach(seed => drawFlyingSeed(seed, time));
+  }
+
+  /* ---------- Rain: drops on black water ---------- */
+
+  const DROPS = scatter(44, 57, random => ({
+    period: 70 + 90 * random(),
+    offset: random() * 160,
+    seed: Math.ceil(random() * 100000),
+  }));
+  const FALL_PART = 0.1; // the part of its time a drop spends falling; then the rings spread
+
+  function drawFallingDrop(x, y, size, fall) {
+    const tail = height * 0.09 * size;
+    const dropY = y - (1 - fall) * height * 0.55;
+    ctx.strokeStyle = addStops(ctx.createLinearGradient(0, dropY - tail, 0, dropY), [
+      [0, 'rgba(200, 204, 208, 0)'],
+      [1, `rgba(225, 228, 231, ${0.5 * size})`],
+    ]);
+    ctx.lineWidth = 0.6 + size;
+    ctx.beginPath();
+    ctx.moveTo(x, dropY - tail);
+    ctx.lineTo(x, dropY);
+    ctx.stroke();
+  }
+
+  function drawRings(x, y, size, spread) {
+    const fullRadius = height * 0.24 * size;
+    // the outer rings start first; every ring is a little later and smaller
+    [0, 0.13, 0.26].forEach((delay, i) => {
+      const part = (spread - delay) / (1 - delay);
+      if (part <= 0) return;
+      const radius = fullRadius * (1 - 0.2 * i) * Math.sqrt(part);
+      const alpha = 0.62 * (1 - part) ** 1.6 * (1 - 0.22 * i);
+      // brighter on the far side, where the water catches the light
+      ctx.strokeStyle = addStops(ctx.createLinearGradient(0, y - radius * 0.3, 0, y + radius * 0.3), [
+        [0, `rgba(235, 238, 241, ${alpha})`],
+        [1, `rgba(150, 155, 161, ${alpha * 0.45})`],
+      ]);
+      ctx.lineWidth = (0.7 + 2.2 * size) * (1 - 0.6 * part);
+      ctx.beginPath();
+      ctx.ellipse(x, y, radius, radius * 0.3, 0, 0, FULL_CIRCLE);
+      ctx.stroke();
+    });
+  }
+
+  function drawRain(time) {
+    fillScreen(ctx.createLinearGradient(0, 0, 0, height), [
+      [0, '#000000'],
+      [0.45, '#08090a'],
+      [0.75, '#15171a'],
+      [1, '#050506'],
+    ]);
+    // a dim light far away on the water
+    ctx.save();
+    ctx.translate(width * 0.62, height * 0.6);
+    ctx.scale(1, 0.32);
+    ctx.fillStyle = addStops(ctx.createRadialGradient(0, 0, 0, 0, 0, width * 0.55), [
+      [0, 'rgba(170, 176, 183, .3)'],
+      [0.5, 'rgba(120, 126, 133, .1)'],
+      [1, 'rgba(0, 0, 0, 0)'],
+    ]);
+    ctx.fillRect(-width, -height * 2, width * 2, height * 4);
+    ctx.restore();
+    DROPS.forEach(drop => {
+      const rounds = (time + drop.offset) / drop.period;
+      const round = Math.floor(rounds);
+      const part = rounds - round;
+      // a new place on every round
+      const random = seededRandom(drop.seed + round * 7919);
+      random();
+      const depth = random();
+      const x = random() * width;
+      const y = height * (0.42 + 0.56 * depth);
+      const size = 0.25 + 0.75 * depth;
+      if (part < FALL_PART) drawFallingDrop(x, y, size, part / FALL_PART);
+      else drawRings(x, y, size, (part - FALL_PART) / (1 - FALL_PART));
+    });
   }
 
   /* ---------- choosing and showing ---------- */
@@ -1085,6 +1276,8 @@
     { id: 'orbit', name: 'Orbit', edge: '#01030a', draw: drawOrbit },
     { id: 'lake', name: 'Summer night', edge: '#141a44', draw: drawLake },
     { id: 'snow', name: 'Snowfall', edge: '#111214', draw: drawSnowfall },
+    { id: 'dandelion', name: 'Dandelion', edge: '#ffffff', tone: 'light', draw: drawDandelion },
+    { id: 'rain', name: 'Rain', edge: '#000000', draw: drawRain },
   ];
   let current = WALLPAPERS[0];
   let time = 0;
@@ -1098,6 +1291,8 @@
     apply: wallpaper => {
       current = wallpaper;
       document.documentElement.style.setProperty('--desk', wallpaper.edge);
+      // on a light wallpaper the names of the desktop icons are dark
+      document.documentElement.dataset.wallpaperTone = wallpaper.tone || 'dark';
       document.querySelector('meta[name="theme-color"]').content = wallpaper.edge;
       current.draw(time);
     },
