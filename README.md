@@ -15,10 +15,6 @@ Free open source software by JP Hakoluoto (Jiidu), a game and software developer
 | [LibreWild](https://librewild.org)             | Nature quiz with real photos and recordings                                  | [jiidu/librewild](https://github.com/jiidu/librewild) |
 | [Teksti-TV](https://jiidu.github.io/tekstitv/) | News, sports and weather from Finland as a light teletext for feature phones | [jiidu/tekstitv](https://github.com/jiidu/tekstitv)   |
 
-The MIT License of Teksti-TV covers only its code, not the news or their sources, which have [their own terms](https://github.com/jiidu/tekstitv#source-terms).
-
-The `games` folder on the desktop leads to [the games page](https://jiidu.github.io/games/).
-
 ## About this repository
 
 This repository holds the page that lists the software. It is a static page with no build step: open `index.html` in a browser to see it. The desktop is the same as in [jiidu/games](https://github.com/jiidu/games). `js/settings.js` and `js/wallpaper.js` are the same files there, so copy a change to both.
