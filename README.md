@@ -19,14 +19,6 @@ Free open source software by JP Hakoluoto (Jiidu), a game and software developer
 
 This repository holds the page that lists the software. It is a static page with no build step: open `index.html` in a browser to see it. The desktop is the same as in [jiidu/games](https://github.com/jiidu/games). `js/settings.js` and `js/wallpaper.js` are the same files there, so copy a change to both.
 
-- `css/style.css`: the look of the desktop and the windows
-- `js/settings.js`: the dark and light theme, and remembering the choices
-- `js/wallpaper.js`: the moving wallpapers
-- `js/desktop.js`: windows, taskbar, start menu and clock
-- `js/penguin.js`: the penguin that walks on the windows
-
-To add a program, copy one `<article>` block in `index.html`, edit it, and put a 16:10 screenshot in `img/`. Add its menu item, the structured data and the descriptions in `<head>` too, and update the date in `sitemap.xml`.
-
 ## Contributing
 
 Ideas, code and media are all welcome! I make my projects in the hope that others will enjoy them and find them useful too, so feel free to join in. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
