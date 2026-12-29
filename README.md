@@ -2,9 +2,9 @@
 
 Free open source software by JP Hakoluoto (Jiidu), a game and software developer who values Linux, the open source world and the games of the 90s.
 
-👉 **[Open the page](https://jiidu.github.io/software/)**
+🎮 **[My games](https://jiidu.github.io/games/)**
 
-🎮 See also: **[jiidusoft games](https://jiidu.github.io/games/)** ([source](https://github.com/jiidu/games))
+💾 **[My software](https://jiidu.github.io/software/)**
 
 ## Software
 
