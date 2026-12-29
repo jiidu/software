@@ -6,6 +6,8 @@ Free open source software by JP Hakoluoto (Jiidu), a game and software developer
 
 💾 **[My software](https://jiidu.github.io/software/)**
 
+![The page as a retro Linux desktop, with a window for each program](docs/screenshot.webp)
+
 ## Software
 
 | Program                                        | Description                                                                  | Source                                                |
