@@ -4,6 +4,8 @@ Free open source software by JP Hakoluoto (Jiidu), a game and software developer
 
 👉 **[Open the page](https://jiidu.github.io/software/)**
 
+🎮 See also: **[jiidusoft games](https://jiidu.github.io/games/)** ([source](https://github.com/jiidu/games))
+
 ## Software
 
 | Program                                        | Description                                                                  | Source                                                |
