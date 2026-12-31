@@ -184,7 +184,7 @@ a.icon {
 .wins {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px 18px;
   width: 100%;
   max-width: 105rem;
@@ -209,6 +209,28 @@ a.icon {
 }
 .win[hidden] {
   display: none;
+}
+/* Like on a real desktop, some windows are wider, sit lower and lie partly on the one to their left.
+   Lower by more than a title bar, so that the buttons of the window below stay in reach. */
+@media (min-width: 900px) and (min-height: 681px) {
+  .wins:not(.free) .readme {
+    grid-row: span 2;
+  }
+  .wins:not(.free) .win:is(:nth-child(3), :nth-child(6)) {
+    margin: 34px 0 0 -28px;
+    z-index: 1;
+  }
+  .wins:not(.free) .win:nth-child(4) {
+    margin-top: 12px;
+  }
+  .wins:not(.free) .win:nth-child(5) {
+    margin-left: 40px;
+    margin-right: -40px;
+  }
+  .wins:not(.free) .win:nth-child(6) {
+    margin-left: 12px;
+    margin-right: -40px;
+  }
 }
 .wins.free .win {
   position: absolute;

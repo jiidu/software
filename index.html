@@ -6,7 +6,7 @@
     <title>JP Hakoluoto – Free Open Source Software | jiidusoft</title>
     <meta
       name="description"
-      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music and LibreWild teaches nature. Plus teletext for feature phones."
+      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music, LibreWild teaches nature and DartDog keeps score at darts. Plus teletext for feature phones."
     />
     <meta name="author" content="JP Hakoluoto" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="jiidusoft – free open source software by JP Hakoluoto" />
     <meta
       property="og:description"
-      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music and LibreWild teaches nature. Plus teletext for feature phones."
+      content="Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music, LibreWild teaches nature and DartDog keeps score at darts. Plus teletext for feature phones."
     />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://jiidu.github.io/software/" />
@@ -40,7 +40,7 @@
             "@id": "https://jiidu.github.io/software/#website",
             "name": "jiidusoft",
             "url": "https://jiidu.github.io/software/",
-            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music and LibreWild teaches nature. Plus teletext for feature phones.",
+            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music, LibreWild teaches nature and DartDog keeps score at darts. Plus teletext for feature phones.",
             "inLanguage": "en",
             "author": {
               "@id": "https://jiidu.github.io/games/#author"
@@ -63,7 +63,7 @@
             "@id": "https://jiidu.github.io/software/#page",
             "url": "https://jiidu.github.io/software/",
             "name": "JP Hakoluoto – Free Open Source Software | jiidusoft",
-            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music and LibreWild teaches nature. Plus teletext for feature phones.",
+            "description": "Free open source software by JP Hakoluoto: gitree draws git history as a tree, Lyrebird composes music, LibreWild teaches nature and DartDog keeps score at darts. Plus teletext for feature phones.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://jiidu.github.io/software/#website"
@@ -79,7 +79,7 @@
             "mainEntity": {
               "@type": "ItemList",
               "name": "Free open source software",
-              "numberOfItems": 4,
+              "numberOfItems": 5,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -167,6 +167,30 @@
                     "isAccessibleForFree": true,
                     "license": "https://opensource.org/license/mit",
                     "sameAs": "https://github.com/jiidu/tekstitv",
+                    "author": {
+                      "@id": "https://jiidu.github.io/games/#author"
+                    },
+                    "offers": {
+                      "@type": "Offer",
+                      "price": "0",
+                      "priceCurrency": "EUR"
+                    }
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 5,
+                  "item": {
+                    "@type": "SoftwareApplication",
+                    "name": "DartDog",
+                    "url": "https://jiidu.github.io/dartdog/",
+                    "description": "A darts scoreboard for phones, tablets and computers, with checkout suggestions and statistics. Experimental camera scoring runs on your own device.",
+                    "image": "https://jiidu.github.io/software/img/dartdog.webp",
+                    "applicationCategory": "SportsApplication",
+                    "operatingSystem": "Any modern web browser",
+                    "isAccessibleForFree": true,
+                    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+                    "sameAs": "https://github.com/jiidu/dartdog",
                     "author": {
                       "@id": "https://jiidu.github.io/games/#author"
                     },
@@ -436,6 +460,56 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
             </div>
           </div>
         </article>
+        <article class="win" id="w-dartdog" data-title="DartDog" aria-labelledby="h-dartdog">
+          <div class="bar">
+            <span class="t">dartdog &mdash; ~/software</span
+            ><span class="ctl"
+              ><button type="button" data-act="min" aria-label="Minimise">_</button
+              ><button type="button" data-act="max" aria-label="Maximise">&#9633;</button
+              ><button type="button" data-act="close" aria-label="Close">&times;</button></span
+            >
+          </div>
+          <div class="body">
+            <a
+              class="shot"
+              href="https://jiidu.github.io/dartdog/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open DartDog"
+              ><img
+                src="img/dartdog.webp"
+                alt="A game of 501 in DartDog: two large scores on the left and green buttons for trebles on the right"
+                width="960"
+                height="600"
+            /></a>
+            <div class="title-row">
+              <h2 id="h-dartdog">DartDog</h2>
+              <span class="badge">NEW</span>
+            </div>
+            <p>
+              A darts scoreboard for phones, tablets and computers, with checkout suggestions and statistics.
+              Or let a camera watch the board (experimental).
+            </p>
+            <div class="row">
+              <a
+                class="btn play"
+                href="https://jiidu.github.io/dartdog/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open DartDog"
+                >./run</a
+              >
+              <a
+                class="btn"
+                href="https://github.com/jiidu/dartdog"
+                target="_blank"
+                rel="noopener"
+                aria-label="DartDog source code"
+                >git clone</a
+              >
+            </div>
+          </div>
+        </article>
       </main>
     </div>
     <div class="task">
@@ -458,6 +532,11 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
         <li>
           <a href="https://jiidu.github.io/tekstitv/" target="_blank" rel="noopener" role="menuitem"
             >Teksti-TV</a
+          >
+        </li>
+        <li>
+          <a href="https://jiidu.github.io/dartdog/" target="_blank" rel="noopener" role="menuitem"
+            >DartDog</a
           >
         </li>
         <li role="presentation"><hr /></li>
@@ -504,7 +583,7 @@ Looking for something to play? Open the <a href="https://jiidu.github.io/games/"
             <rect x="10" y="3" width="3" height="3" />
             <rect x="11" y="6" width="1" height="3" />
             <rect x="5" y="9" width="7" height="1" /></svg></a
-        ><span class="v">v1.5.1</span><time id="clock"></time>
+        ><span class="v">v1.6.0</span><time id="clock"></time>
       </div>
     </div>
   </body>
