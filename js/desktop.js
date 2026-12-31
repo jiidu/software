@@ -70,27 +70,18 @@ document.getElementById('count').textContent = `${programCount} programs`;
   function fit() {
     wins.style.maxWidth = '';
     wins.style.removeProperty('--u');
-    wins.style.removeProperty('--ar');
     if (small.matches || wins.classList.contains('free')) return;
     const desk = wins.parentElement,
       cs = getComputedStyle(desk);
     const room = desk.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 10;
-    // smaller text and flatter pictures first
-    for (let i = 0; i <= 14; i++) {
+    for (let i = 0; i <= 10; i++) {
       wins.style.setProperty('--u', `${16 - 0.4 * i}px`);
-      wins.style.setProperty('--ar', `${16 / 10 + 0.09 * i}`);
       if (wins.offsetHeight <= room) return;
     }
-    // then narrower windows, but only while that helps: in a narrow one the text takes more lines
-    let best = wins.offsetHeight;
-    for (let w = wins.offsetWidth * 0.96; best > room && w > 760; w *= 0.96) {
-      const before = wins.style.maxWidth;
+    let w = wins.offsetWidth;
+    for (let i = 0; i < 30 && wins.offsetHeight > room && w > 760; i++) {
+      w *= 0.96;
       wins.style.maxWidth = `${w}px`;
-      if (wins.offsetHeight >= best) {
-        wins.style.maxWidth = before;
-        return;
-      }
-      best = wins.offsetHeight;
     }
   }
   fit();
