@@ -209,6 +209,30 @@ a.icon {
 .win[hidden] {
   display: none;
 }
+/* Like on a real desktop, the windows are not in a perfect line. They only move: the sizes stay the
+   same, nothing is covered, and the README window stays the lowest. */
+@media (min-width: 900px) and (min-height: 681px) {
+  .win:nth-child(2) {
+    top: 30px;
+    left: 5px;
+  }
+  .win:nth-child(3) {
+    top: 84px;
+    left: -4px;
+  }
+  .win:nth-child(4) {
+    top: 8px;
+    left: 4px;
+  }
+  .win:nth-child(5) {
+    top: 62px;
+    left: -5px;
+  }
+  .win:nth-child(6) {
+    top: 22px;
+    left: 2px;
+  }
+}
 .wins.free .win {
   position: absolute;
   margin: 0;
