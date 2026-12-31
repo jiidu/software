@@ -75,15 +75,22 @@ document.getElementById('count').textContent = `${programCount} programs`;
     const desk = wins.parentElement,
       cs = getComputedStyle(desk);
     const room = desk.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 10;
-    for (let i = 0; i <= 10; i++) {
+    // smaller text and flatter pictures first
+    for (let i = 0; i <= 14; i++) {
       wins.style.setProperty('--u', `${16 - 0.4 * i}px`);
-      wins.style.setProperty('--ar', `${16 / 10 + 0.05 * i}`);
+      wins.style.setProperty('--ar', `${16 / 10 + 0.09 * i}`);
       if (wins.offsetHeight <= room) return;
     }
-    let w = wins.offsetWidth;
-    for (let i = 0; i < 30 && wins.offsetHeight > room && w > 760; i++) {
-      w *= 0.96;
+    // then narrower windows, but only while that helps: in a narrow one the text takes more lines
+    let best = wins.offsetHeight;
+    for (let w = wins.offsetWidth * 0.96; best > room && w > 760; w *= 0.96) {
+      const before = wins.style.maxWidth;
       wins.style.maxWidth = `${w}px`;
+      if (wins.offsetHeight >= best) {
+        wins.style.maxWidth = before;
+        return;
+      }
+      best = wins.offsetHeight;
     }
   }
   fit();
